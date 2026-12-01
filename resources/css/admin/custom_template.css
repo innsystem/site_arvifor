@@ -1,0 +1,12 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+    --arvifor-azul: #102b50;
+    --arvifor-laranja: #f36c16;
+    --arvifor-grafite: #454747;
+    --arvifor-fundo: #f4f6f8;
+    --bs-primary: #102b50;
+    --bs-primary-rgb: 16, 43, 80;
+    --bs-body-font-family: "Barlow", sans-serif;
+    --bs-body-bg: #f4f6f8;
+}

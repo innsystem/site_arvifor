@@ -2,257 +2,238 @@
 
 Plano de execução de `docs/instrucoes-layout.md`. Cada etapa fecha sozinha. A seguinte só começa depois que o aceite desta estiver conferido no navegador.
 
-Conteúdo oficial: `docs/empresa/`. A view não inventa frase, número, cliente, horário nem rede social.
+Conteúdo oficial: `docs/empresa/`. A view não inventa frase, número, cliente, horário nem rede social. O texto fica escrito na própria página.
+
+## Como as páginas se organizam
+
+A raiz já é o site. Não existe URL provisória nem página de manutenção no caminho do visitante.
+
+```
+resources/views/site/base.blade.php
+resources/views/site/pages/home.blade.php
+resources/views/site/pages/sobre.blade.php
+resources/views/site/pages/servicos.blade.php
+resources/views/site/pages/servico.blade.php
+resources/views/site/pages/solucao.blade.php
+resources/views/site/pages/processos.blade.php
+resources/views/site/pages/contato.blade.php
+
+resources/views/admin/base.blade.php
+```
+
+A página estende a base:
+
+```blade
+@extends('site.base')
+
+@section('title', '...')
+
+@section('content')
+@endsection
+```
+
+`site/base.blade.php` leva a barra, o menu, o rodapé, o WhatsApp e o `@yield('content')`. Cada página em `site/pages/` só traz o miolo.
+
+## CSS e JS separados
+
+O Bootstrap é a base visual dos dois lados. O ajuste da marca fica num arquivo próprio, para o site não herdar o visual do admin e o contrário.
+
+```
+resources/css/site/custom_template.css
+resources/js/site/custom_template.js
+
+resources/css/admin/custom_template.css
+resources/js/admin/custom_template.js
+```
+
+O Bootstrap é dependência npm e entra no `custom_template.css` de cada lado. A view carrega o par certo com `@vite`. O CSS do site não entra na base do admin, e o do admin não entra na base do site.
+
+As cores da marca são variáveis no topo de cada `custom_template.css`. O que for espaçamento, tipo, botão e faixa institucional entra nesse arquivo, não em estilo espalhado na view.
+
+Na publicação, `npm run build` gera o manifest que o `@vite` usa. A frente não usa Tailwind.
 
 ## Regra de avanço
 
-1. Uma etapa por vez. O que está na coluna "Não entra" fica para a etapa indicada.
-2. Texto, telefone, endereço e lista de serviços vêm de `config/site.php`, preenchido na etapa 1. As views só leem essa config.
-3. A URL `/` continua a página de manutenção até a etapa 10. Um `git pull` no meio do trabalho não tira do ar o que já está publicado.
-4. A home nova fica em `/inicio` durante a construção. Links usam o nome da rota `site.home`, para a troca de `/inicio` por `/` ser uma alteração só.
-5. As outras URLs já nascem as finais da especificação (`/sobre`, `/servicos/...`, `/solucoes/...`, `/processos`, `/contato`).
-6. Cada etapa ganha um teste de feature estreito: a página responde 200 e mostra o texto-chave daquela entrega. O teste da manutenção em `/` permanece verde até a etapa 10.
-7. Conferência visual no navegador, desktop e celular, antes de marcar a etapa como feita. Teste verde não substitui olhar a página.
-8. Admin, banco de conteúdo, upload e e-mail não entram em nenhuma destas etapas.
+1. Uma etapa por vez. O que está em "Não entra" fica para a etapa indicada.
+2. Página nova só nasce em `site/pages/`, estendendo `site.base`.
+3. `/` passa a ser a home na etapa 2. A view de manutenção sai da rota nesse momento.
+4. Cada etapa ganha um teste de feature: a URL responde 200 e mostra o texto-chave. A partir da etapa 2, o teste da manutenção deixa de valer para `/`.
+5. Conferência no navegador, desktop e celular, antes de marcar a etapa como feita.
+6. Admin, banco de conteúdo, upload e e-mail não entram. Na etapa 1 só existem os arquivos vazios de CSS e JS do admin e a base Blade, para o padrão ficar definido.
 
 ## Visão das etapas
 
-| Etapa | Entrega | Depende de |
+| Etapa | Entrega | URL |
 | --- | --- | --- |
-| 1 | Base: cores, tipo, imagens e `config/site.php` | — |
-| 2 | Casca: barra, menu, rodapé e WhatsApp | 1 |
-| 3 | Home em `/inicio` | 2 |
-| 4 | Sobre | 2 |
-| 5 | Serviços: listagem e cinco páginas | 2 |
-| 6 | Terceirização e fabricação sob medida | 2 |
-| 7 | Processos | 2 |
-| 8 | Contato com abertura do WhatsApp | 2 |
-| 9 | SEO, ALT e passagem mobile de todas as páginas | 3 a 8 |
-| 10 | Publicação: `/` deixa de ser a manutenção | 9 e pedido explícito |
+| 1 | Bootstrap local e `custom_template.css` / `.js` do site e do admin | — |
+| 2 | Base do site e home no lugar da manutenção | `/` |
+| 3 | Sobre | `/sobre` |
+| 4 | Listagem e cinco serviços | `/servicos` e `/servicos/{slug}` |
+| 5 | Terceirização e fabricação sob medida | `/solucoes/...` |
+| 6 | Processos | `/processos` |
+| 7 | Contato abrindo o WhatsApp | `/contato` |
+| 8 | SEO, ALT e revisão mobile | todas |
 
 ---
 
-## Etapa 1 — Base
+## Etapa 1 — Arquivos de estilo
 
-**Objetivo.** Deixar cor, tipo, arquivo de imagem e texto prontos para as páginas só montarem o layout.
+**Objetivo.** Ter o Bootstrap e o visual próprio separados, antes de qualquer página.
 
 **Entra**
 
-- Tokens no `@theme` de `resources/css/app.css`: azul `#102B50`, laranja `#F36C16`, grafite `#454747`, prata `#C7C9C7`, fundo `#F4F6F8`, branco, e o azul fechado do rodapé.
-- Barlow e Barlow Condensed como fontes da frente.
-- Cópia das imagens de `docs/` para `public/images/` com nome estável (logo, corte a laser, solda a laser, corte e dobra, polimento, pintura eletrostática).
-- `config/site.php` com contato, mensagem de WhatsApp, serviços (nome, slug, chamada, texto completo, imagem, ALT), duas frentes, diferenciais, textos da home, textos de sobre e nota de que as fotos são referência de processo.
+- Bootstrap 5 instalado por npm e importado no CSS de cada lado.
+- `resources/css/site/custom_template.css` com as variáveis: azul `#102B50`, laranja `#F36C16`, grafite `#454747`, prata `#C7C9C7`, fundo `#F4F6F8`, branco, azul fechado do rodapé.
+- Barlow e Barlow Condensed carregadas pela base, declaradas nesse CSS.
+- `resources/js/site/custom_template.js` com o JavaScript do Bootstrap.
+- Os mesmos dois arquivos em `resources/css/admin` e `resources/js/admin`, com variáveis próprias do painel, sem página ainda.
+- `resources/views/admin/base.blade.php` apontando para o CSS e o JS do admin.
+- Cópia das imagens de `docs/` para `public/images/`.
 
-**Não entra.** Nenhuma página nova. Nenhuma rota além da manutenção.
+**Não entra.** Home, menu preenchido, troca da rota `/`.
 
 **Aceite**
 
-- [ ] `/` continua "Site em Construção".
-- [ ] `config/site.php` contém os cinco serviços nesta ordem: corte a laser, solda a laser, corte e dobra, polimento, pintura eletrostática.
-- [ ] Telefone do site é `(11) 91047-3456`, CEP `06912-000`, e-mail `contato@arvifor.com.br`.
-- [ ] Não há rede social, horário, cliente, certificação nem ano de fundação.
-- [ ] As seis imagens abrem direto pela URL em `public/images/`.
+- [ ] Os quatro arquivos `custom_template` existem.
+- [ ] O CSS do site não é referenciado pela base do admin, e o do admin não entra na base do site.
+- [ ] `/` ainda é a manutenção, até a etapa 2.
+- [ ] As seis imagens abrem por `public/images/`.
 
 ---
 
-## Etapa 2 — Casca global
+## Etapa 2 — Base e home em `/`
 
-**Objetivo.** Header, rodapé e WhatsApp iguais em todas as páginas futuras.
+**Objetivo.** Quem abre o domínio vê a home, dentro da casca do site.
 
 **Entra**
 
-- `resources/views/site/layouts/app.blade.php`
-- Componentes: barra superior, navegação, rodapé, botão flutuante de WhatsApp.
-- Rota `/preview` só para revisar a casca, com `noindex`. Sai na etapa 10.
-- Menu: Início, Sobre, Serviços (cinco itens), Soluções (duas frentes), Processos, Contato, botão Solicitar orçamento.
-- Links de telefone, e-mail, endereço (Maps) e WhatsApp saindo da config.
-- Menu mobile. Item da página atual em laranja.
-- Logo oficial, sem recriação. Em fundo azul, logo sobre faixa clara se o azul do arquivo sumir.
+- `resources/views/site/base.blade.php` com barra, navegação, rodapé, WhatsApp flutuante, `@yield('content')`, `@yield('title')`.
+- `resources/views/site/pages/home.blade.php` com `@extends('site.base')`.
+- Rota `/` apontando para essa home. A manutenção sai da rota.
+- Os sete blocos, nesta ordem: banner, duas frentes, serviços, sobre, diferenciais, processos em imagem, chamada de orçamento.
+- Textos hardcoded iguais aos de `docs/instrucoes-layout.md`.
+- Menu: Início, Sobre, Serviços, Soluções, Processos, Contato, botão Solicitar orçamento. Links das páginas ainda não feitas apontam para a âncora da home ou ficam sem destino até a etapa daquela página. Preferência: o link já nasce com a URL final, e a página correspondente chega na etapa dela.
 
-**Não entra.** Seções da home, formulário, páginas internas.
-
-**Aceite**
-
-- [ ] `/preview` mostra barra, menu, rodapé e botão no canto inferior esquerdo.
-- [ ] `/` segue a manutenção.
-- [ ] Não há ícone de rede social nem links de política e termos.
-- [ ] No celular, telefone e e-mail permanecem na barra; o endereço fica no rodapé.
-- [ ] O pulso do WhatsApp para quando o sistema pede movimento reduzido.
-- [ ] Clicar no WhatsApp abre `wa.me/5511910473456` com a mensagem da config.
-
----
-
-## Etapa 3 — Home
-
-**Objetivo.** A página inicial completa em `/inicio`, na ordem da especificação.
-
-**Ordem dos blocos**
-
-1. Banner
-2. Duas frentes
-3. Serviços
-4. Sobre
-5. Diferenciais
-6. Processos em imagem
-7. Chamada de orçamento
-
-**Entra.** Uma view `site.home` montada com a config. Banner estático com a foto de corte a laser. Cartões de serviço apontando para as URLs finais, mesmo que a etapa 5 ainda não tenha as páginas. Chamada de orçamento com o título "Seu projeto merece precisão e qualidade."
-
-**Não entra.** Trocar `/`. Carrossel. Página interna além do link. Formulário.
+**Não entra.** Views das páginas internas. Formulário. Carrossel.
 
 **Aceite**
 
-- [ ] `/inicio` mostra os sete blocos, nessa ordem.
+- [ ] `/` mostra a home, não "Site em Construção".
+- [ ] O HTML da home estende `site.base` e não repete barra, menu nem rodapé.
 - [ ] O título do banner é "Precisão, tecnologia e qualidade em transformação de metais."
-- [ ] As duas frentes aparecem com os nomes e as listas da especificação.
-- [ ] São cinco serviços, na ordem da etapa 1.
-- [ ] O bloco Sobre diz que a marca é nova e que a experiência é do setor. Não diz que a ARVIFOR está há muitos anos no mercado.
-- [ ] A grade de fotos se chama processo, não projeto realizado e não cliente.
-- [ ] Há a nota de que as imagens são referência até chegarem as fotos da operação.
-- [ ] `/` segue a manutenção.
+- [ ] As duas frentes, os cinco serviços e os quatro diferenciais aparecem na ordem da especificação.
+- [ ] O bloco Sobre não diz que a ARVIFOR está há muitos anos no mercado.
+- [ ] A grade de fotos fala de processo, não de cliente.
+- [ ] O botão de WhatsApp fica no canto inferior esquerdo, com borda pulsante, e o pulso respeita movimento reduzido.
+- [ ] Não há rede social, política nem termos.
 
 ---
 
-## Etapa 4 — Sobre
+## Etapa 3 — Sobre
 
-**Objetivo.** Página `/sobre` com o texto integral.
+**Objetivo.** `/sobre` com o texto integral.
 
-**Entra.** Os quatro parágrafos de `docs/empresa/04-sobre-a-empresa.md`, o fecho "ARVIFOR. Experiência que transforma, precisão que constrói." e um bloco com links para as duas frentes.
+**Entra.** `site/pages/sobre.blade.php`. Os quatro parágrafos de `docs/empresa/04-sobre-a-empresa.md`, o fecho "ARVIFOR. Experiência que transforma, precisão que constrói." e links para as duas frentes.
 
-**Não entra.** História extra, linha do tempo, equipe, números de produção.
+**Não entra.** História extra, linha do tempo, equipe, números.
 
 **Aceite**
 
-- [ ] O texto visível é o da config, parágrafo por parágrafo.
-- [ ] Os links das duas frentes estão na página.
-- [ ] A casca da etapa 2 envolve a página e o item Sobre fica ativo.
+- [ ] A página estende `site.base`.
+- [ ] O item Sobre fica ativo no menu.
+- [ ] O texto é o da empresa, parágrafo por parágrafo.
 
 ---
 
-## Etapa 5 — Serviços
+## Etapa 4 — Serviços
 
-**Objetivo.** Listagem e uma página por processo, com um único template.
+**Objetivo.** Listagem e uma página por processo.
 
 **Entra**
 
-- `/servicos` com os cinco cartões.
-- `/servicos/corte-a-laser`
-- `/servicos/solda-a-laser`
-- `/servicos/corte-e-dobra`
-- `/servicos/polimento`
-- `/servicos/pintura-eletrostatica`
-- Em cada página: nome, texto completo, imagem, ALT, links das duas frentes e botão de orçamento.
+- `site/pages/servicos.blade.php` em `/servicos`.
+- `site/pages/servico.blade.php` em `/servicos/{slug}`, com o miolo escolhido pelo slug. Um template só, texto hardcoded num array da rota ou num `@switch` da view. Sem model.
+- Slugs: `corte-a-laser`, `solda-a-laser`, `corte-e-dobra`, `polimento`, `pintura-eletrostatica`.
+- Cada página: nome, texto completo, imagem, ALT, links das duas frentes e botão de orçamento.
 - Slug desconhecido responde 404.
 
-**Não entra.** Página escrita à mão para cada serviço. Galeria extra. Tabela técnica inventada.
+**Não entra.** Uma view copiada para cada serviço. Tabela técnica inventada.
 
 **Aceite**
 
-- [ ] Os cinco textos completos da especificação aparecem na página correspondente, não um resumo no lugar deles.
-- [ ] A listagem e a home usam a mesma config, na mesma ordem.
-- [ ] Um slug inválido não cai numa página em branco.
+- [ ] Os cinco textos completos aparecem na página do serviço.
+- [ ] A home e a listagem mostram os mesmos cinco nomes, na mesma ordem.
+- [ ] Slug inválido responde 404.
 
 ---
 
-## Etapa 6 — Soluções
+## Etapa 5 — Soluções
 
-**Objetivo.** Deixar explícitas as duas formas de contratar.
+**Objetivo.** As duas formas de contratar em páginas próprias.
 
-**Entra**
+**Entra.** `site/pages/solucao.blade.php` (ou duas views, se o miolo ficar mais claro separado) em:
 
 - `/solucoes/terceirizacao-industrial`
 - `/solucoes/fabricacao-sob-medida`
-- Texto da frente, lista com links para os processos (na terceirização) ou para os quatro itens de fabricação, e botão de orçamento.
 
-**Não entra.** Terceira modalidade. Tabela de segmentos na página, salvo uma frase de público.
+Terceirização lista os cinco processos com link. Fabricação lista desenho técnico, peça sob medida, transformação e acabamento, componentes e conjuntos. As duas fecham com o botão de orçamento.
+
+**Não entra.** Terceira modalidade. Tabela de segmentos.
 
 **Aceite**
 
-- [ ] As duas URLs abrem.
-- [ ] Terceirização lista os cinco processos com link.
-- [ ] Fabricação lista desenho técnico, peça sob medida, transformação e acabamento, componentes e conjuntos.
-- [ ] Os cartões da home apontam para estas URLs.
+- [ ] As duas URLs abrem dentro da base.
+- [ ] Os cartões da home apontam para elas.
 
 ---
 
-## Etapa 7 — Processos
+## Etapa 6 — Processos
 
-**Objetivo.** Página `/processos` com as cinco fotos em tamanho maior.
+**Objetivo.** `/processos` com as cinco fotos maiores.
 
-**Entra.** Nome do processo, a linha do que a foto mostra (`docs/empresa/11-midias.md`), link para o serviço e lightbox simples. A nota de imagem de referência continua visível.
+**Entra.** `site/pages/processos.blade.php`. Nome, a linha do que a foto mostra, link para o serviço, lightbox em `custom_template.js` e a nota de imagem de referência.
 
-**Não entra.** Nome de cliente, data, categoria de projeto, depoimento.
+**Não entra.** Nome de cliente, data, categoria de projeto.
 
 **Aceite**
 
 - [ ] As cinco fotos abrem ampliadas.
-- [ ] Nenhuma legenda apresenta a imagem como trabalho entregue a um cliente.
-- [ ] O link "Ver os processos" da home chega nesta página.
+- [ ] Nenhuma legenda apresenta a foto como trabalho de um cliente.
+- [ ] O link da home chega nesta página.
 
 ---
 
-## Etapa 8 — Contato
+## Etapa 7 — Contato
 
 **Objetivo.** `/contato` utilizável sem banco.
 
-**Entra**
+**Entra.** `site/pages/contato.blade.php`. Dados clicáveis, link do Maps e formulário com nome, empresa, telefone, e-mail, interesse e mensagem. O interesse lista os cinco serviços, as duas frentes e "outro". `custom_template.js` valida o vazio e abre o WhatsApp com o texto. Nada é gravado.
 
-- Dados institucionais clicáveis e link para o Maps.
-- Campos: nome, empresa, telefone, e-mail, interesse, mensagem.
-- Interesse lista os cinco serviços, terceirização, fabricação sob medida e outro.
-- Envio valida o que estiver vazio e abre o WhatsApp com os dados preenchidos. Nada é gravado.
-
-**Não entra.** Migration de contatos, e-mail, SweetAlert, status de atendimento.
+**Não entra.** Migration, e-mail, SweetAlert, status de atendimento.
 
 **Aceite**
 
-- [ ] Enviar com um campo obrigatório vazio não abre o WhatsApp.
-- [ ] Enviar completo abre `wa.me/5511910473456` e o texto inclui nome, empresa, telefone, e-mail, interesse e mensagem.
-- [ ] Recarregar a página não cria registro.
+- [ ] Campo obrigatório vazio não abre o WhatsApp.
+- [ ] Envio completo abre `wa.me/5511910473456` com nome, empresa, telefone, e-mail, interesse e mensagem.
+- [ ] Recarregar não cria registro.
 
 ---
 
-## Etapa 9 — Revisão
+## Etapa 8 — Revisão
 
 **Objetivo.** Fechar SEO e responsivo sem página nova.
 
-**Entra**
+**Entra.** `title` e meta description em cada view, `lang="pt-BR"`, Open Graph, ALT em toda imagem, passagem desktop e celular. Ajuste fino só em `custom_template.css` e `custom_template.js`.
 
-- `title` e meta description de cada URL, conforme a tabela da especificação.
-- `lang="pt-BR"`, Open Graph, ALT em toda imagem.
-- Passagem desktop e celular em home, sobre, um serviço, uma solução, processos e contato.
-- Menu, banner, cartões, formulário e botão flutuante sem sobrepor conteúdo.
-- `prefers-reduced-motion` na entrada suave dos blocos e no pulso do WhatsApp.
-
-**Não entra.** Sitemap, dados estruturados, Analytics, página nova.
+**Não entra.** Sitemap, Analytics, página nova, painel.
 
 **Aceite**
 
-- [ ] Cada URL da seção 4 da especificação tem title próprio.
+- [ ] Cada URL tem title próprio, conforme a especificação.
 - [ ] Nenhuma imagem fica sem ALT.
 - [ ] No celular, o banner continua legível e os cartões ficam em uma coluna.
-- [ ] A busca visual não acha texto de outro site, link `images.openai.com`, rede social ou "projetos realizados".
-
----
-
-## Etapa 10 — Publicação
-
-Só com pedido explícito de publicar. Até lá, `/` permanece a manutenção.
-
-**Entra**
-
-- `site.home` passa a responder em `/`.
-- `/inicio` redireciona para `/` ou deixa de existir.
-- `/preview` sai.
-- A view de manutenção deixa de ser a home. O arquivo pode permanecer no repositório.
-
-**Aceite**
-
-- [ ] `/` é a home nova.
-- [ ] O teste antigo da manutenção é atualizado para a home.
-- [ ] Não sobra rota de preview.
-- [ ] Contato, serviços e soluções seguem no lugar.
+- [ ] Não aparece texto de outro site, link externo de imagem, rede social nem "projetos realizados".
 
 ## Fora de todas as etapas
 
-Login, `/admin`, CRUD, banners editáveis, upload, gravação de lead, e-mail, permissões e Analytics. Isso começa depois que o cliente aprovar a frente.
+Login, CRUD, banners editáveis, upload, gravação de lead, e-mail, permissões e Analytics. A base do admin e os arquivos `resources/css/admin/custom_template.css` e `resources/js/admin/custom_template.js` ficam criados na etapa 1 para o painel entrar depois sem misturar o CSS do site.

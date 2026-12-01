@@ -7,9 +7,9 @@ Este arquivo orienta a construção da **interface pública**. O conteúdo ofici
 1. **Agora:** toda a frente visual do site, com os textos e as imagens já reunidos, para o cliente aprovar.
 2. **Depois da aprovação:** área administrativa para gerenciar o que a frente exibe. O painel não faz parte desta entrega.
 
-Enquanto a home nova não for aprovada e publicada, a página provisória em `resources/views/maintenance.blade.php` continua no ar.
+A home nova entra direto em `/` e substitui a página provisória. O arquivo `resources/views/maintenance.blade.php` deixa de ser a rota raiz assim que a home existir.
 
-A frente visual deve ficar pronta para o admin entrar depois sem refazer o layout: cada bloco (serviço, frente comercial, diferencial, contato) mora num único lugar de conteúdo, não espalhado e reescrito em cada página.
+O texto fica escrito nas próprias views. O admin, quando existir, passa a editar esse conteúdo sem precisar refazer o HTML da frente.
 
 ## O que este documento corrige no rascunho anterior
 
@@ -17,7 +17,7 @@ A frente visual deve ficar pronta para o admin entrar depois sem refazer o layou
 - Fecha as duas frentes comerciais como decisão, não como sugestão: terceirização industrial e fabricação sob medida.
 - Troca textos inventados pelos textos de `docs/empresa/`.
 - Tira do escopo imediato login, CRUD, banco de conteúdo, banners administráveis e SweetAlert no painel.
-- Alinha a tecnologia ao que o projeto já usa: Laravel, Blade, Tailwind CSS 4 e Vite. Não introduzir Bootstrap, Vue, Animate.css nem Font Awesome.
+- A frente usa Laravel, Blade e Bootstrap 5. O visual próprio fica em `custom_template.css`, separado do admin.
 
 # 1. Identidade
 
@@ -62,7 +62,7 @@ Azul e laranja são as cores da marca. Grafite e prata são apoio.
 | Branco | — | Texto sobre azul, cartões | `#FFFFFF` |
 | Fundo de página | — | Base clara | `#F4F6F8` |
 
-Os HEX são aproximação para tela. Não há conversão oficial Pantone no briefing. Registrar as quatro cores no `@theme` do Tailwind (`resources/css/app.css`) e usar só esses tokens. Não espalhar outros azuis e laranjas.
+Os HEX são aproximação para tela. Não há conversão oficial Pantone no briefing. Registrar as quatro cores como variáveis em `resources/css/site/custom_template.css` e usar só esses tokens. Não espalhar outros azuis e laranjas.
 
 Significado visual, sem virar texto solto no site:
 
@@ -96,13 +96,40 @@ Não criar no layout, mesmo como exemplo:
 
 | Peça | Uso nesta fase |
 | --- | --- |
-| Laravel | Rotas e views |
-| Blade | Layout, páginas e componentes |
-| Tailwind CSS 4 | Visual, via `@theme` e utilitários |
-| Vite | CSS e o pouco de JavaScript da frente |
-| JavaScript | Menu mobile, lightbox simples e envio do contato para o WhatsApp |
+| Laravel | Rotas |
+| Blade | `site/base.blade.php` e `site/pages/*.blade.php` |
+| Bootstrap 5 | Grade, navbar, cartões, formulário e menu mobile |
+| `custom_template.css` | Cores, tipo e o que o Bootstrap não resolve |
+| `custom_template.js` | WhatsApp do formulário, lightbox e o que o Bootstrap não cobre |
 
-Conteúdo estático desta fase fica em `config/site.php` (textos, contatos, serviços, frentes, diferenciais). As views só apresentam. Quando o admin existir, a config cede lugar aos models sem reescrever o HTML.
+O texto de cada página fica hardcoded na view. Não há `config/site.php` nesta fase.
+
+Arquivos:
+
+```
+resources/views/site/base.blade.php
+resources/views/site/pages/home.blade.php
+resources/views/site/pages/sobre.blade.php
+resources/views/admin/base.blade.php
+
+resources/css/site/custom_template.css
+resources/js/site/custom_template.js
+resources/css/admin/custom_template.css
+resources/js/admin/custom_template.js
+```
+
+A página estende a base:
+
+```blade
+@extends('site.base')
+
+@section('content')
+@endsection
+```
+
+`site/base.blade.php` carrega, via Vite, o CSS e o JS do site. `admin/base.blade.php` carrega os arquivos do admin. O Bootstrap entra por npm dentro de cada `custom_template.css`. Um lado não usa o CSS do outro.
+
+Na KingHost, publicar a frente inclui `npm run build`, para o `@vite` achar o manifest. A frente pública não usa Tailwind.
 
 Não criar tabelas, models de conteúdo, upload nem autenticação nesta fase.
 
@@ -466,18 +493,16 @@ A execução está em `docs/etapas-implementacao.md`, com aceite verificável em
 
 | Etapa | Entrega |
 | --- | --- |
-| 1 | Cores, tipografia, imagens e `config/site.php` |
-| 2 | Barra, navegação, rodapé e WhatsApp |
-| 3 | Home em `/inicio` |
-| 4 | Sobre |
-| 5 | Serviços |
-| 6 | Terceirização e fabricação sob medida |
-| 7 | Processos |
-| 8 | Contato |
-| 9 | SEO e revisão mobile |
-| 10 | Publicação, só quando for pedida |
+| 1 | Bootstrap, `custom_template.css` e `custom_template.js` do site e do admin |
+| 2 | `site/base.blade.php` no lugar da manutenção, home em `/` |
+| 3 | Sobre |
+| 4 | Serviços |
+| 5 | Terceirização e fabricação sob medida |
+| 6 | Processos |
+| 7 | Contato |
+| 8 | SEO e revisão mobile |
 
-Durante as etapas 1 a 9, `/` continua a página de manutenção. A home nova substitui essa view apenas na etapa 10.
+`/` deixa de ser a manutenção na etapa 2, junto com a home.
 
 # 12. Fora desta fase
 
@@ -490,7 +515,7 @@ Registrar para não perder, e não construir agora:
 - usuários e permissões
 - Google Analytics
 
-Quando essa fase começar, o conteúdo que hoje está em `config/site.php` migra para o banco, e as views públicas continuam as mesmas.
+Quando essa fase começar, o texto hardcoded nas views passa a ser editável pelo painel. O HTML da frente e os arquivos `custom_template.css` permanecem.
 
 # 13. Critério de pronto da frente
 
