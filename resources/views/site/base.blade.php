@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'ARVIFOR Industrial')</title>
+    @include('site.partials.favicon')
     <meta name="description" content="@yield('description', 'Soluções em transformação de metais e fabricação industrial.')">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:type" content="website">
