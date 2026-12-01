@@ -43,11 +43,12 @@ class ExampleTest extends TestCase
         $response->assertSee('Qualidade em cada detalhe', false);
         $response->assertSee('Ver galeria', false);
         $response->assertDontSee('projetos realizados', false);
-        $response->assertSee('Seu projeto merece precisão e qualidade.', false);
+        $response->assertSee('Vamos transformar seu projeto em realidade?', false);
+        $response->assertSee('Entre em contato e solicite um orçamento sem compromisso.', false);
         $response->assertSee('Falar pelo WhatsApp', false);
-        $response->assertSee('Preferir o formulário', false);
+        $response->assertDontSee('Preferir o formulário', false);
         $response->assertSee('wa.me/5511910473456', false);
-        $response->assertDontSee('Vamos transformar seu projeto em realidade', false);
+        $response->assertDontSee('Seu projeto merece precisão e qualidade.', false);
     }
 
     public function test_a_missing_page_stays_inside_the_site(): void

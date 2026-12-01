@@ -30,22 +30,20 @@
                         <i class="bi bi-telephone-fill" aria-hidden="true"></i>(11) 9 1047-3456
                     </a>
                 </li>
+                <li class="topbar-divider d-none d-md-block" aria-hidden="true"></li>
                 <li class="d-none d-md-block">
                     <a href="mailto:contato@arvifor.com.br">
                         <i class="bi bi-envelope-fill" aria-hidden="true"></i>contato@arvifor.com.br
                     </a>
                 </li>
+                <li class="topbar-divider d-none d-lg-block" aria-hidden="true"></li>
                 <li class="d-none d-lg-block">
                     <a href="https://www.google.com/maps/search/?api=1&query=Estrada+Mary+Angels+Vieira+de+Souza,+555,+Filipinho,+Embu-Gua%C3%A7u+SP+06912-000" target="_blank" rel="noopener noreferrer">
                         <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Estrada Mary Angels Vieira de Souza, 555 – Filipinho – Embu Guaçu/SP
                     </a>
                 </li>
             </ul>
-            <div class="topbar-tools">
-                <a class="topbar-tool" href="{{ url('/contato') }}" aria-label="Contato">
-                    <i class="bi bi-person" aria-hidden="true"></i>
-                </a>
-            </div>
+            @include('site.partials.redes-sociais')
         </div>
     </div>
 
@@ -128,9 +126,7 @@
                 </div>
                 <div class="col-lg-3 reveal text-lg-end" data-reveal="up">
                     <span class="footer-social-label">Siga-nos</span>
-                    <span class="footer-social" aria-label="LinkedIn">
-                        <i class="bi bi-linkedin" aria-hidden="true"></i>
-                    </span>
+                    @include('site.partials.redes-sociais')
                 </div>
             </div>
         </div>

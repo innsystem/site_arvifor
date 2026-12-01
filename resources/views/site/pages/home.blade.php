@@ -75,23 +75,22 @@
     </section>
 
     <section class="about-home" aria-labelledby="sobre-titulo">
-        <div class="container-xl">
-            <div class="row align-items-center g-4 g-lg-5">
-                <div class="col-lg-6">
-                    <div class="about-photo reveal" data-reveal="left">
-                        <img src="{{ asset('images/corte-e-dobra.jpg') }}" alt="Chapa metálica sendo dobrada em prensa industrial" width="1024" height="1024" decoding="async" loading="lazy">
-                    </div>
+        <div class="about-home-layout">
+            <div class="about-visual reveal" data-reveal="left">
+                <div class="about-photo">
+                    <img src="{{ asset('images/corte-e-dobra.jpg') }}" alt="Chapa metálica sendo dobrada em prensa industrial" width="1024" height="1024" decoding="async" loading="lazy">
                 </div>
-                <div class="col-lg-6 reveal" data-reveal="right" data-reveal-delay="120">
-                    <p class="section-kicker">Sobre a ARVIFOR</p>
-                    <h2 id="sobre-titulo">Experiência que transforma, precisão que constrói.</h2>
-                    <p>A ARVIFOR INDUSTRIAL nasce com o propósito de oferecer soluções em caldeiraria e transformação de metais, unindo conhecimento técnico, experiência de mercado e compromisso com a qualidade.</p>
-                    <p>Atuamos com corte a laser, solda a laser, corte e dobra de chapas, polimento e pintura eletrostática, entregando resultados com excelência e respeito aos prazos.</p>
-                    <a class="btn btn-arvifor" href="{{ url('/sobre') }}">
-                        Saiba mais sobre nós
-                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
+                <span class="about-stripe" aria-hidden="true"></span>
+            </div>
+            <div class="about-copy reveal" data-reveal="right" data-reveal-delay="120">
+                <p class="section-kicker">Sobre a ARVIFOR</p>
+                <h2 id="sobre-titulo">Experiência que transforma, precisão que constrói.</h2>
+                <p>A ARVIFOR INDUSTRIAL nasce com o propósito de oferecer soluções em caldeiraria e transformação de metais, unindo conhecimento técnico, experiência de mercado e compromisso com a qualidade.</p>
+                <p>Atuamos com corte a laser, solda a laser, corte e dobra de chapas, polimento e pintura eletrostática, entregando resultados com excelência e respeito aos prazos.</p>
+                <a class="btn btn-arvifor" href="{{ url('/sobre') }}">
+                    Saiba mais sobre nós
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
         </div>
     </section>
@@ -99,7 +98,7 @@
     <section class="differentials" id="diferenciais" aria-labelledby="diferenciais-titulo">
         <div class="container-xl">
             <div class="row align-items-start g-4 g-lg-5">
-                <div class="col-lg-3 reveal" data-reveal="left">
+                <div class="col-lg-3 reveal differentials-heading" data-reveal="left">
                     <h2 id="diferenciais-titulo">Nossos<br>Diferenciais</h2>
                 </div>
                 <div class="col-lg-9">
@@ -107,22 +106,30 @@
                         <article class="differential-item reveal" data-reveal="up">
                             <i class="bi bi-bullseye" aria-hidden="true"></i>
                             <h3>Precisão nos processos</h3>
-                            <p>Atenção às especificações técnicas e aos detalhes de cada projeto.</p>
+                            <p>Atenção aos detalhes em cada projeto.</p>
                         </article>
                         <article class="differential-item reveal" data-reveal="up">
                             <i class="bi bi-people" aria-hidden="true"></i>
                             <h3>Experiência no setor</h3>
-                            <p>Conhecimento adquirido ao longo de anos de atuação no segmento industrial.</p>
+                            <p>Conhecimento para entregar as melhores soluções.</p>
                         </article>
                         <article class="differential-item reveal" data-reveal="up">
-                            <i class="bi bi-gear" aria-hidden="true"></i>
+                            <i aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
+                                    <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
+                                    <path d="m21 3 1 11h-2"/>
+                                    <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
+                                    <path d="M3 4h8"/>
+                                </svg>
+                            </i>
                             <h3>Soluções industriais</h3>
-                            <p>Diferentes processos de transformação de metais para atender às demandas dos clientes.</p>
+                            <p>Processos completos para sua demanda.</p>
                         </article>
                         <article class="differential-item reveal" data-reveal="up">
                             <i class="bi bi-shield-check" aria-hidden="true"></i>
                             <h3>Compromisso com o cliente</h3>
-                            <p>Relacionamentos baseados em transparência, responsabilidade e confiança.</p>
+                            <p>Relacionamentos baseados em confiança.</p>
                         </article>
                     </div>
                 </div>
@@ -131,50 +138,47 @@
     </section>
 
     <section class="works-home" id="projetos" aria-labelledby="projetos-titulo">
-        <div class="container-xl">
-            <div class="row align-items-start g-4 g-lg-5">
-                <div class="col-lg-3 reveal" data-reveal="left">
-                    <p class="section-kicker">Nossos Trabalhos</p>
-                    <h2 id="projetos-titulo">Qualidade em cada detalhe</h2>
-                    <p class="works-home-lead">Corte, solda, dobra e acabamento. As fotos são referência dos processos, até chegarem as imagens da operação.</p>
-                    <a class="btn btn-outline-arvifor" href="{{ url('/processos') }}">
-                        Ver galeria
-                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-                <div class="col-lg-9">
-                    <div class="works-grid">
-                        <a class="works-card reveal" data-reveal="zoom" href="{{ url('/servicos/corte-a-laser') }}">
-                            <img src="{{ asset('images/corte-a-laser.jpg') }}" alt="Referência de corte a laser em chapa metálica" width="1290" height="860" decoding="async" loading="lazy">
-                        </a>
-                        <a class="works-card reveal" data-reveal="zoom" href="{{ url('/servicos/solda-a-laser') }}">
-                            <img src="{{ asset('images/solda-a-laser.jpg') }}" alt="Referência de solda a laser em chapas de inox" width="1528" height="860" decoding="async" loading="lazy">
-                        </a>
-                        <a class="works-card reveal" data-reveal="zoom" href="{{ url('/servicos/corte-e-dobra') }}">
-                            <img src="{{ asset('images/corte-e-dobra.jpg') }}" alt="Referência de dobra de chapa em prensa" width="1024" height="1024" decoding="async" loading="lazy">
-                        </a>
-                        <a class="works-card reveal" data-reveal="zoom" href="{{ url('/servicos/polimento') }}">
-                            <img src="{{ asset('images/polimento.jpg') }}" alt="Referência de polimento de chapa de inox" width="600" height="600" decoding="async" loading="lazy">
-                        </a>
-                    </div>
-                </div>
+        <div class="works-home-layout">
+            <div class="works-home-copy reveal" data-reveal="left">
+                <p class="section-kicker">Nossos Trabalhos</p>
+                <h2 id="projetos-titulo">Qualidade em cada detalhe</h2>
+                <p class="works-home-lead">Conheça alguns dos nossos projetos e aplicações industriais.</p>
+                <a class="btn btn-outline-arvifor" href="{{ url('/processos') }}">
+                    Ver galeria
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+            <div class="works-grid">
+                <a class="works-card" href="{{ url('/servicos/corte-a-laser') }}">
+                    <img src="{{ asset('images/corte-a-laser.jpg') }}" alt="Referência de corte a laser em chapa metálica" width="1290" height="860" decoding="async" loading="lazy">
+                </a>
+                <a class="works-card" href="{{ url('/servicos/solda-a-laser') }}">
+                    <img src="{{ asset('images/solda-a-laser.jpg') }}" alt="Referência de solda a laser em chapas de inox" width="1528" height="860" decoding="async" loading="lazy">
+                </a>
+                <a class="works-card" href="{{ url('/servicos/corte-e-dobra') }}">
+                    <img src="{{ asset('images/corte-e-dobra.jpg') }}" alt="Referência de dobra de chapa em prensa" width="1024" height="1024" decoding="async" loading="lazy">
+                </a>
+                <a class="works-card" href="{{ url('/servicos/polimento') }}">
+                    <img src="{{ asset('images/polimento.jpg') }}" alt="Referência de polimento de chapa de inox" width="600" height="600" decoding="async" loading="lazy">
+                </a>
+                <a class="works-card" href="{{ url('/servicos/pintura-eletrostatica') }}">
+                    <img src="{{ asset('images/pintura-eletrostatica.jpg') }}" alt="Referência de pintura eletrostática em peças metálicas" width="1000" height="667" decoding="async" loading="lazy">
+                </a>
             </div>
         </div>
     </section>
 
     <section class="cta-home" style="--cta-image: url('{{ asset('images/pintura-eletrostatica.jpg') }}')" aria-labelledby="cta-titulo">
         <div class="container-xl">
-            <div class="cta-home-copy reveal" data-reveal="up">
-                <h2 id="cta-titulo">Seu projeto merece precisão e qualidade.</h2>
-                <p>Na ARVIFOR, cada projeto é tratado com atenção às suas especificações e necessidades. Entre em contato com nossa equipe e solicite um orçamento para seu próximo projeto industrial.</p>
-                <p class="cta-home-line">ARVIFOR INDUSTRIAL — Soluções em transformação de metais.</p>
-                <div class="cta-home-actions">
-                    <a class="btn btn-arvifor" href="https://wa.me/5511910473456?text={{ urlencode('Olá! Vim pelo site da ARVIFOR e gostaria de solicitar um orçamento.') }}" target="_blank" rel="noopener noreferrer">
-                        Falar pelo WhatsApp
-                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
-                    </a>
-                    <a class="cta-home-form" href="{{ url('/contato') }}">Preferir o formulário</a>
+            <div class="cta-home-bar reveal" data-reveal="up">
+                <div class="cta-home-copy">
+                    <h2 id="cta-titulo">Vamos transformar seu projeto em realidade?</h2>
+                    <p>Entre em contato e solicite um orçamento sem compromisso.</p>
                 </div>
+                <a class="btn btn-arvifor" href="https://wa.me/5511910473456?text={{ urlencode('Olá! Vim pelo site da ARVIFOR e gostaria de solicitar um orçamento.') }}" target="_blank" rel="noopener noreferrer">
+                    Falar pelo WhatsApp
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
         </div>
     </section>
