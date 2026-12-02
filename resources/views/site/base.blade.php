@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,11 +17,14 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=barlow:400,500,600,700|barlow-condensed:600,700&display=swap" rel="stylesheet">
     @if (request()->routeIs('site.home'))
-        <link rel="preload" as="image" href="{{ asset('images/corte-a-laser.jpg') }}" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ asset('images/corte-a-laser.jpg') }}" fetchpriority="high">
     @endif
     @vite(['resources/css/site/custom_template.css', 'resources/js/site/custom_template.js'])
-    <script>document.documentElement.classList.add("js");</script>
+    <script>
+        document.documentElement.classList.add("js");
+    </script>
 </head>
+
 <body>
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <div class="topbar">
@@ -64,25 +68,25 @@
                     </div>
                     <div class="offcanvas-body">
                         <ul class="navbar-nav ms-lg-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a @class(['nav-link', 'active' => request()->is('/')]) href="{{ route('site.home') }}" @if(request()->is('/')) aria-current="page" @endif>Início</a>
-                        </li>
-                        <li class="nav-item">
-                            <a @class(['nav-link', 'active' => request()->is('sobre')]) href="{{ url('/sobre') }}" @if(request()->is('sobre')) aria-current="page" @endif>Sobre Nós</a>
-                        </li>
-                        <li class="nav-item">
-                            <a @class(['nav-link', 'active' => request()->is('servicos', 'servicos/*')]) href="{{ url('/servicos') }}" @if(request()->is('servicos', 'servicos/*')) aria-current="page" @endif>Serviços</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ request()->is('/') ? '#diferenciais' : route('site.home').'#diferenciais' }}">Diferenciais</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ request()->is('/') ? '#projetos' : route('site.home').'#projetos' }}">Projetos</a>
-                        </li>
-                        <li class="nav-item">
-                            <a @class(['nav-link', 'active' => request()->is('contato')]) href="{{ url('/contato') }}" @if(request()->is('contato')) aria-current="page" @endif>Contato</a>
-                        </li>
-                    </ul>
+                            <li class="nav-item">
+                                <a @class(['nav-link', 'active'=> request()->is('/')]) href="{{ route('site.home') }}" @if(request()->is('/')) aria-current="page" @endif>Início</a>
+                            </li>
+                            <li class="nav-item">
+                                <a @class(['nav-link', 'active'=> request()->is('sobre')]) href="{{ url('/sobre') }}" @if(request()->is('sobre')) aria-current="page" @endif>Sobre Nós</a>
+                            </li>
+                            <li class="nav-item">
+                                <a @class(['nav-link', 'active'=> request()->is('servicos', 'servicos/*')]) href="{{ url('/servicos') }}" @if(request()->is('servicos', 'servicos/*')) aria-current="page" @endif>Serviços</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ request()->is('/') ? '#diferenciais' : route('site.home').'#diferenciais' }}">Diferenciais</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ request()->is('/') ? '#projetos' : route('site.home').'#projetos' }}">Projetos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a @class(['nav-link', 'active'=> request()->is('contato')]) href="{{ url('/contato') }}" @if(request()->is('contato')) aria-current="page" @endif>Contato</a>
+                            </li>
+                        </ul>
                         <a class="btn btn-arvifor ms-lg-3" href="{{ url('/contato') }}">
                             Solicitar Orçamento
                             <i class="bi bi-arrow-right" aria-hidden="true"></i>
@@ -143,4 +147,5 @@
         <i class="bi bi-whatsapp" aria-hidden="true"></i>
     </a>
 </body>
+
 </html>
