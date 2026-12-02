@@ -26,6 +26,7 @@ class ExampleTest extends TestCase
         $response->assertSee('Conheça nossos serviços', false);
         $response->assertSee('images/corte-a-laser.jpg', false);
         $response->assertSee('Da matéria-prima à peça pronta', false);
+        $response->assertDontSee('Processos modernos e equipe qualificada para atender às mais diversas demandas da indústria.', false);
         $response->assertSee('Corte a Laser', false);
         $response->assertSee('Solda a Laser', false);
         $response->assertSee('Corte e Dobra', false);

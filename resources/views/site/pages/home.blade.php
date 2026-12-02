@@ -10,7 +10,6 @@
             <div class="hero-copy">
                 <p class="hero-kicker reveal" data-reveal="down">ARVIFOR INDUSTRIAL</p>
                 <h1 class="reveal" id="hero-titulo" data-reveal="up">Fabricação de peças metálicas, do corte ao acabamento</h1>
-                <p class="hero-lead reveal" data-reveal="fade">A ARVIFOR oferece corte a laser, dobra, solda a laser, usinagem e acabamento. Envie o desenho da sua peça e informe as etapas que deseja cotar.</p>
                 <a class="btn btn-arvifor reveal" data-reveal="up" href="#servicos">
                     Conheça nossos serviços
                     <i class="bi bi-arrow-right" aria-hidden="true"></i>
@@ -25,7 +24,7 @@
                 <div class="col-xl-3 reveal" data-reveal="left">
                     <p class="section-kicker">Nossos Serviços</p>
                     <h2 id="servicos-titulo">Da matéria-prima à peça pronta</h2>
-                    <p class="services-home-lead">Processos modernos e equipe qualificada para atender às mais diversas demandas da indústria.</p>
+                    <p class="services-home-lead">A ARVIFOR oferece corte a laser, dobra, solda a laser, usinagem e acabamento. Envie o desenho da sua peça e informe as etapas que deseja cotar.</p>
                     <a class="btn btn-outline-arvifor" href="{{ url('/servicos') }}">
                         Ver todos os serviços
                         <i class="bi bi-arrow-right" aria-hidden="true"></i>
