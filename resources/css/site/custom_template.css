@@ -97,7 +97,7 @@ body {
 }
 
 .hero-lead {
-    max-width: 28rem;
+    max-width: 36rem;
     margin: 1.15rem 0 1.75rem;
     color: rgba(255, 255, 255, 0.92);
     font-size: 1.08rem;
@@ -411,10 +411,13 @@ body {
     line-height: 1.55;
 }
 
-.about-home .btn-arvifor {
-    margin-top: 0.85rem;
+.about-home .front-grid {
+    grid-template-columns: 1fr;
     margin-bottom: 2rem;
-    align-self: flex-start;
+}
+
+.about-home .front-card p {
+    margin-bottom: 0.7rem;
 }
 
 .differentials {
@@ -720,7 +723,7 @@ body {
 
 .whatsapp-fab {
     position: fixed;
-    left: 1.15rem;
+    right: 1.15rem;
     bottom: 1.15rem;
     z-index: 1040;
     display: grid;

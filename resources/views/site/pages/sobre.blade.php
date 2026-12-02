@@ -2,7 +2,7 @@
 
 @section('title', 'Sobre a ARVIFOR Industrial')
 
-@section('description', 'A ARVIFOR INDUSTRIAL nasce com o propósito de oferecer soluções em caldeiraria e transformação de metais, unindo conhecimento técnico, experiência de mercado e compromisso com a qualidade.')
+@section('description', 'A ARVIFOR INDUSTRIAL nasce com o propósito de oferecer soluções em usinagem e transformação de metais, unindo conhecimento técnico, experiência de mercado e compromisso com a qualidade.')
 
 @section('image', asset('images/corte-e-dobra.jpg'))
 
@@ -21,7 +21,7 @@
                     <img class="page-photo" src="{{ asset('images/corte-e-dobra.jpg') }}" alt="Referência de dobra de chapa em prensa industrial" width="1024" height="1024" decoding="async">
                 </div>
                 <div class="col-lg-6 reveal" data-reveal="right" data-reveal-delay="120">
-                    <p>A ARVIFOR INDUSTRIAL nasce com o propósito de oferecer soluções em caldeiraria e transformação de metais, unindo conhecimento técnico, experiência de mercado e compromisso com a qualidade.</p>
+                    <p>A ARVIFOR INDUSTRIAL nasce com o propósito de oferecer soluções em usinagem e transformação de metais, unindo conhecimento técnico, experiência de mercado e compromisso com a qualidade.</p>
                     <p>Nossa história é construída a partir de anos de experiência no setor industrial, acompanhando processos, desenvolvendo soluções e entendendo as necessidades de cada projeto. Agora, com uma nova marca, iniciamos uma trajetória própria, trazendo essa bagagem para oferecer serviços com precisão, eficiência e responsabilidade.</p>
                     <p>Atuamos com corte a laser, solda a laser, corte e dobra de chapas, polimento e pintura eletrostática, atendendo às diferentes demandas da indústria e oferecendo soluções que valorizam cada etapa do processo produtivo.</p>
                     <p>Nosso compromisso é entregar qualidade em cada detalhe, respeitando as especificações técnicas, os prazos e as necessidades de nossos clientes.</p>

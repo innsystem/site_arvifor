@@ -9,8 +9,8 @@
         <div class="container-xl">
             <div class="hero-copy">
                 <p class="hero-kicker reveal" data-reveal="down">ARVIFOR INDUSTRIAL</p>
-                <h1 class="reveal" id="hero-titulo" data-reveal="up">Soluções em caldeiraria e transformação de metais</h1>
-                <p class="hero-lead reveal" data-reveal="fade">Precisão, qualidade e compromisso em cada projeto, do corte ao acabamento.</p>
+                <h1 class="reveal" id="hero-titulo" data-reveal="up">Fabricação de peças metálicas, do corte ao acabamento</h1>
+                <p class="hero-lead reveal" data-reveal="fade">A ARVIFOR oferece corte a laser, dobra, solda a laser, usinagem e acabamento. Envie o desenho da sua peça e informe as etapas que deseja cotar.</p>
                 <a class="btn btn-arvifor reveal" data-reveal="up" href="#servicos">
                     Conheça nossos serviços
                     <i class="bi bi-arrow-right" aria-hidden="true"></i>
@@ -24,7 +24,7 @@
             <div class="row align-items-center g-4 g-xl-5">
                 <div class="col-xl-3 reveal" data-reveal="left">
                     <p class="section-kicker">Nossos Serviços</p>
-                    <h2 id="servicos-titulo">Tecnologia e qualidade para o seu projeto</h2>
+                    <h2 id="servicos-titulo">Da matéria-prima à peça pronta</h2>
                     <p class="services-home-lead">Processos modernos e equipe qualificada para atender às mais diversas demandas da indústria.</p>
                     <a class="btn btn-outline-arvifor" href="{{ url('/servicos') }}">
                         Ver todos os serviços
@@ -84,13 +84,19 @@
             </div>
             <div class="about-copy reveal" data-reveal="right" data-reveal-delay="120">
                 <p class="section-kicker">Sobre a ARVIFOR</p>
-                <h2 id="sobre-titulo">Experiência que transforma, precisão que constrói.</h2>
-                <p>A ARVIFOR INDUSTRIAL nasce com o propósito de oferecer soluções em caldeiraria e transformação de metais, unindo conhecimento técnico, experiência de mercado e compromisso com a qualidade.</p>
-                <p>Atuamos com corte a laser, solda a laser, corte e dobra de chapas, polimento e pintura eletrostática, entregando resultados com excelência e respeito aos prazos.</p>
-                <a class="btn btn-arvifor" href="{{ url('/sobre') }}">
-                    Saiba mais sobre nós
-                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                </a>
+                <h2 id="sobre-titulo">Duas formas de contratar</h2>
+                <div class="front-grid">
+                    <article class="front-card">
+                        <h3>Serviços industriais terceirizados</h3>
+                        <p>Para empresas que precisam ampliar a capacidade produtiva, otimizar processos ou terceirizar etapas específicas da fabricação.</p>
+                        <a href="{{ route('site.solution', 'terceirizacao-industrial') }}">Conhecer a terceirização</a>
+                    </article>
+                    <article class="front-card">
+                        <h3>Fabricação sob medida</h3>
+                        <p>Para empresas que possuem projetos, desenhos técnicos ou necessidades específicas e procuram um parceiro para fabricar peças, componentes e conjuntos metálicos personalizados.</p>
+                        <a href="{{ route('site.solution', 'fabricacao-sob-medida') }}">Conhecer a fabricação</a>
+                    </article>
+                </div>
             </div>
         </div>
     </section>

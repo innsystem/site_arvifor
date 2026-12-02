@@ -258,7 +258,7 @@
             letter-spacing: 0.04em;
         }
 
-        /* WhatsApp flutuante — canto inferior esquerdo */
+        /* WhatsApp flutuante — canto inferior direito */
         .whatsapp-fab {
             position: fixed;
             right: 2.75rem;
@@ -338,7 +338,7 @@
             }
 
             .whatsapp-fab {
-                left: 1rem;
+                right: 1rem;
                 bottom: 1rem;
             }
         }
