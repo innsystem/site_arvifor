@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Site\OrcamentoController;
 use App\Site\SiteCatalog;
 use Illuminate\Support\Facades\Route;
 
@@ -40,8 +41,8 @@ Route::get('/processos', function () {
     ]);
 })->name('site.processes');
 
-Route::get('/contato', function () {
-    return view('site.pages.contato', [
-        'interests' => SiteCatalog::interestOptions(),
-    ]);
-})->name('site.contact');
+Route::view('/contato', 'site.pages.contato')->name('site.contact');
+
+Route::post('/orcamento', OrcamentoController::class)
+    ->middleware('throttle:5,1')
+    ->name('site.quote');

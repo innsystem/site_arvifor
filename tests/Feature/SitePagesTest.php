@@ -106,7 +106,10 @@ class SitePagesTest extends TestCase
         $response->assertSee('name="nome"', false);
         $response->assertSee('name="empresa"', false);
         $response->assertSee('name="telefone"', false);
+        $response->assertSee('placeholder="(00) 00000-0000"', false);
         $response->assertSee('name="email"', false);
+        $response->assertSee('type="email"', false);
+        $response->assertSee('aria-required="true"', false);
         $response->assertSee('name="interesse"', false);
         $response->assertSee('name="mensagem"', false);
         $response->assertSee('Fabricação sob medida', false);

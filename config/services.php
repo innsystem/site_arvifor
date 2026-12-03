@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'sendpulse' => [
+        'key' => env('SENDPULSE_API_KEY'),
+        'from_name' => env('SENDPULSE_FROM_NAME', 'ARVIFOR Industrial'),
+        'from_email' => env('SENDPULSE_FROM_EMAIL', 'contato@arvifor.com.br'),
+        'to_name' => env('SENDPULSE_TO_NAME', 'ARVIFOR Industrial'),
+        'to_email' => env('SENDPULSE_TO_EMAIL', 'contato@arvifor.com.br'),
+    ],
+
 ];

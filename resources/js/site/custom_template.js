@@ -204,40 +204,140 @@ if (lightbox) {
     });
 }
 
-const quoteForm = document.querySelector("[data-orcamento]");
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-if (quoteForm) {
-    quoteForm.addEventListener("submit", (event) => {
-        event.preventDefault();
+const maskPhone = (value) => {
+    const digits = value.replace(/\D/g, "").slice(0, 11);
 
-        const alert = quoteForm.querySelector("[data-orcamento-erro]");
-        const fields = [...quoteForm.querySelectorAll("input, select, textarea")];
-        const email = quoteForm.querySelector("[name='email']");
+    if (digits.length === 0) {
+        return "";
+    }
 
+    if (digits.length <= 2) {
+        return `(${digits}`;
+    }
+
+    if (digits.length <= 6) {
+        return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+    }
+
+    if (digits.length <= 10) {
+        return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+    }
+
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+};
+
+document.querySelectorAll("[data-orcamento]").forEach((quoteForm) => {
+    const alert = quoteForm.querySelector("[data-orcamento-erro]");
+    const success = quoteForm.querySelector("[data-orcamento-ok]");
+    const fields = [...quoteForm.querySelectorAll("input, select, textarea")];
+    const phone = quoteForm.querySelector("[name='telefone']");
+    const email = quoteForm.querySelector("[name='email']");
+    const emailButton = quoteForm.querySelector("[type='submit']");
+    const value = (name) => quoteForm.querySelector(`[name="${name}"]`).value.trim();
+
+    const showError = (message, field) => {
+        success.hidden = true;
+        alert.hidden = false;
+        alert.textContent = message;
+        field.focus();
+    };
+
+    const validate = () => {
+        phone.value = maskPhone(phone.value);
         fields.forEach((field) => field.removeAttribute("aria-invalid"));
 
         const missing = fields.filter((field) => field.value.trim() === "");
-        const emailInvalid = email.value.trim() !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+        const phoneDigits = phone.value.replace(/\D/g, "");
+        const phoneInvalid = phone.value.trim() !== "" && phoneDigits.length < 10;
+        const emailInvalid = email.value.trim() !== "" && !emailPattern.test(email.value.trim());
 
-        if (missing.length > 0 || emailInvalid) {
-            missing.forEach((field) => field.setAttribute("aria-invalid", "true"));
+        if (missing.length === 0 && !phoneInvalid && !emailInvalid) {
+            alert.hidden = true;
 
-            if (emailInvalid) {
-                email.setAttribute("aria-invalid", "true");
-            }
+            return true;
+        }
 
-            alert.hidden = false;
-            alert.textContent = emailInvalid && missing.length === 0
-                ? "Informe um e-mail válido para abrir o WhatsApp."
-                : "Preencha nome, empresa, telefone, e-mail, interesse e mensagem antes de abrir o WhatsApp.";
-            (missing[0] || email).focus();
+        missing.forEach((field) => field.setAttribute("aria-invalid", "true"));
 
+        if (phoneInvalid) {
+            phone.setAttribute("aria-invalid", "true");
+        }
+
+        if (emailInvalid) {
+            email.setAttribute("aria-invalid", "true");
+        }
+
+        showError(
+            missing.length > 0
+                ? "Preencha todas as informações antes de continuar."
+                : (phoneInvalid ? "Informe um telefone válido com DDD." : "Informe um e-mail válido."),
+            missing[0] || (phoneInvalid ? phone : email),
+        );
+
+        return false;
+    };
+
+    phone.addEventListener("input", () => {
+        phone.value = maskPhone(phone.value);
+    });
+
+    quoteForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!validate()) {
             return;
         }
 
-        alert.hidden = true;
+        emailButton.disabled = true;
 
-        const value = (name) => quoteForm.querySelector(`[name="${name}"]`).value.trim();
+        try {
+            const token = document.querySelector('meta[name="csrf-token"]')?.content;
+            const response = await fetch(quoteForm.action, {
+                method: "POST",
+                headers: {
+                    Accept: "application/json",
+                    "Content-Type": "application/json",
+                    "X-CSRF-TOKEN": token,
+                },
+                body: JSON.stringify({
+                    nome: value("nome"),
+                    empresa: value("empresa"),
+                    telefone: value("telefone"),
+                    email: value("email"),
+                    interesse: value("interesse"),
+                    mensagem: value("mensagem"),
+                }),
+            });
+            const payload = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                const validationMessage = payload.errors
+                    ? Object.values(payload.errors).flat()[0]
+                    : null;
+
+                showError(validationMessage || payload.message || "Não foi possível enviar o e-mail.", emailButton);
+
+                return;
+            }
+
+            alert.hidden = true;
+            success.hidden = false;
+            success.textContent = payload.message;
+            quoteForm.reset();
+        } catch {
+            showError("Não foi possível enviar o e-mail. Tente novamente ou use o WhatsApp.", emailButton);
+        } finally {
+            emailButton.disabled = false;
+        }
+    });
+
+    quoteForm.querySelector("[data-orcamento-whatsapp]").addEventListener("click", () => {
+        if (!validate()) {
+            return;
+        }
+
         const message = [
             "Olá! Vim pelo site da ARVIFOR e gostaria de solicitar um orçamento.",
             "",
@@ -251,4 +351,4 @@ if (quoteForm) {
 
         window.open(`https://wa.me/5511910473456?text=${encodeURIComponent(message)}`, "_blank", "noopener");
     });
-}
+});

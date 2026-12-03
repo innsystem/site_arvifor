@@ -187,4 +187,17 @@
             </div>
         </div>
     </section>
+
+    <section class="home-quote" aria-labelledby="orcamento-home-titulo">
+        <div class="container-xl">
+            <div class="home-quote-layout">
+                <div class="reveal" data-reveal="left">
+                    <p class="section-kicker">Orçamento</p>
+                    <h2 id="orcamento-home-titulo">Conte o que o projeto precisa</h2>
+                    <p>Descreva a peça, o material e as etapas. Envie por e-mail ou fale conosco pelo WhatsApp.</p>
+                </div>
+                <x-site.orcamento-form id-prefix="orcamento-home" class="reveal" data-reveal="up" />
+            </div>
+        </div>
+    </section>
 @endsection

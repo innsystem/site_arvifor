@@ -11,7 +11,7 @@
         <div class="container-xl">
             <p class="hero-kicker reveal" data-reveal="down">ARVIFOR INDUSTRIAL</p>
             <h1 class="reveal" id="contato-titulo" data-reveal="up">Contato e orçamento</h1>
-            <p class="page-hero-lead reveal" data-reveal="fade">Conte o que o projeto precisa. A mensagem abre no WhatsApp, pronta para enviar.</p>
+            <p class="page-hero-lead reveal" data-reveal="fade">Descreva a peça, o material e as etapas que deseja cotar. Envie por e-mail ou fale conosco pelo WhatsApp.</p>
         </div>
     </section>
 
@@ -48,44 +48,7 @@
                     </ul>
                 </div>
                 <div class="col-lg-7">
-                    <form class="contact-form reveal" data-reveal="right" data-reveal-delay="120" data-orcamento novalidate>
-                        <p class="form-alert" data-orcamento-erro hidden></p>
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label" for="orcamento-nome">Nome</label>
-                                <input class="form-control" id="orcamento-nome" name="nome" type="text" autocomplete="name" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label" for="orcamento-empresa">Empresa</label>
-                                <input class="form-control" id="orcamento-empresa" name="empresa" type="text" autocomplete="organization" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label" for="orcamento-telefone">Telefone</label>
-                                <input class="form-control" id="orcamento-telefone" name="telefone" type="tel" autocomplete="tel" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label" for="orcamento-email">E-mail</label>
-                                <input class="form-control" id="orcamento-email" name="email" type="email" autocomplete="email" required>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label" for="orcamento-interesse">Interesse</label>
-                                <select class="form-select" id="orcamento-interesse" name="interesse" required>
-                                    <option value="">Selecione</option>
-                                    @foreach ($interests as $interest)
-                                        <option value="{{ $interest }}">{{ $interest }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label" for="orcamento-mensagem">Mensagem</label>
-                                <textarea class="form-control" id="orcamento-mensagem" name="mensagem" rows="5" required></textarea>
-                            </div>
-                        </div>
-                        <button class="btn btn-arvifor" type="submit">
-                            Abrir no WhatsApp
-                            <i class="bi bi-whatsapp" aria-hidden="true"></i>
-                        </button>
-                    </form>
+                    <x-site.orcamento-form class="reveal" data-reveal="right" data-reveal-delay="120" />
                 </div>
             </div>
         </div>
