@@ -5,7 +5,7 @@
 @section('description', 'Soluções industriais em corte a laser, solda, corte e dobra, polimento e pintura eletrostática.')
 
 @section('content')
-    <section class="hero" style="--hero-image: url('{{ asset('images/corte-a-laser.jpg') }}')" aria-labelledby="hero-titulo">
+    <section class="hero" style="--hero-image: url('{{ asset('images/slider_1.png') }}')" aria-labelledby="hero-titulo">
         <div class="container-xl">
             <div class="hero-copy">
                 <p class="hero-kicker reveal" data-reveal="down">ARVIFOR INDUSTRIAL</p>
