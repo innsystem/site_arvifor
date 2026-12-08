@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class SitePagesTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_the_about_page_uses_the_official_text(): void
     {
         $response = $this->get('/sobre');
@@ -18,9 +21,25 @@ class SitePagesTest extends TestCase
         $response->assertSee('corte a laser, solda a laser, corte e dobra de chapas', false);
         $response->assertSee('qualidade em cada detalhe', false);
         $response->assertSee('ARVIFOR. Experiência que transforma, precisão que constrói.', false);
-        $response->assertSee('/solucoes/terceirizacao-industrial', false);
-        $response->assertSee('/solucoes/fabricacao-sob-medida', false);
+        $response->assertSee('Serviços industriais terceirizados', false);
+        $response->assertSee('Fabricação sob medida', false);
         $response->assertSee('nav-link active', false);
+    }
+
+    public function test_the_home_menu_links_to_dedicated_pages(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('href="'.route('site.services').'"', false);
+        $response->assertSee('href="'.route('site.about').'"', false);
+        $response->assertSee('href="'.route('site.projects').'"', false);
+        $response->assertSee('href="'.route('site.contact').'"', false);
+        $response->assertSee('data-section="servicos"', false);
+        $response->assertSee('data-section="sobre"', false);
+        $response->assertSee('data-section="projetos"', false);
+        $response->assertSee('data-section="contato"', false);
+        $response->assertSee('data-section="diferenciais"', false);
     }
 
     public function test_the_service_list_shows_the_five_processes_in_order(): void
@@ -49,7 +68,7 @@ class SitePagesTest extends TestCase
         $response->assertSee($fragment, false);
         $response->assertSee('terceirização industrial', false);
         $response->assertSee('fabricação sob medida', false);
-        $response->assertSee('Imagem de referência do processo.', false);
+        $response->assertSee(route('site.about'), false);
     }
 
     public function test_an_unknown_service_stays_on_the_site_404(): void
@@ -61,35 +80,21 @@ class SitePagesTest extends TestCase
         $response->assertDontSee('projetos realizados', false);
     }
 
-    public function test_the_two_commercial_fronts_are_available(): void
+    public function test_legacy_solution_urls_redirect_to_about(): void
     {
-        $outsourcing = $this->get('/solucoes/terceirizacao-industrial');
+        $this->get('/solucoes/terceirizacao-industrial')
+            ->assertRedirect('/sobre');
 
-        $outsourcing->assertOk();
-        $outsourcing->assertSee('Terceirização de serviços metalúrgicos — ARVIFOR', false);
-        $outsourcing->assertSee('ampliar a capacidade produtiva', false);
-        $outsourcing->assertSee('/servicos/corte-a-laser', false);
-        $outsourcing->assertSee('/servicos/pintura-eletrostatica', false);
-
-        $manufacturing = $this->get('/solucoes/fabricacao-sob-medida');
-
-        $manufacturing->assertOk();
-        $manufacturing->assertSee('Fabricação de peças metálicas sob medida — ARVIFOR', false);
-        $manufacturing->assertSee('Fabricação conforme desenho técnico', false);
-        $manufacturing->assertSee('Fabricação de componentes e conjuntos', false);
-        $manufacturing->assertSee('transformar seu projeto em realidade', false);
+        $this->get('/solucoes/fabricacao-sob-medida')
+            ->assertRedirect('/sobre');
     }
 
-    public function test_an_unknown_solution_is_not_found(): void
+    public function test_the_projects_page_describes_references(): void
     {
-        $this->get('/solucoes/terceira-modalidade')->assertNotFound();
-    }
-
-    public function test_the_process_gallery_describes_references(): void
-    {
-        $response = $this->get('/processos');
+        $response = $this->get('/projetos');
 
         $response->assertOk();
+        $response->assertSee('Projetos', false);
         $response->assertSee('Imagens de referência dos processos.', false);
         $response->assertSee('Cabeçote sobre chapa, com faíscas e peças vazadas na mesa.', false);
         $response->assertSee('Cabine de pintura a pó, revestimento aplicado em peças suspensas.', false);

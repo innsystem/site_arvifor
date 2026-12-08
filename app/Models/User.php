@@ -14,8 +14,15 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
+    public const PROTECTED_ID = 1;
+
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    public function isProtectedAccount(): bool
+    {
+        return $this->id === self::PROTECTED_ID;
+    }
 
     /**
      * Get the attributes that should be cast.

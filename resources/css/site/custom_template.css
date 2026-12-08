@@ -708,7 +708,8 @@ body {
     list-style: none;
 }
 
-.footer-contacts a {
+.footer-contacts a,
+.footer-contacts span {
     color: var(--arvifor-branco);
     text-decoration: none;
 }
@@ -747,6 +748,27 @@ body {
 
 .footer-legal {
     color: rgba(255, 255, 255, 0.72);
+}
+
+.footer-copy-block {
+    display: grid;
+    gap: 0.2rem;
+}
+
+.footer-credit {
+    display: block;
+}
+
+.footer-credit a {
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.footer-credit a:hover,
+.footer-credit a:focus {
+    color: var(--arvifor-laranja);
+    text-decoration: underline;
 }
 
 .whatsapp-fab {
@@ -1060,7 +1082,8 @@ body {
     list-style: none;
 }
 
-.contact-list a {
+.contact-list a,
+.contact-list span {
     color: var(--arvifor-azul);
     font-weight: 600;
     text-decoration: none;

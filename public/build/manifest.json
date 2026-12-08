@@ -1,6 +1,6 @@
 {
-  "_bootstrap.esm-YeirZ9Et.js": {
-    "file": "assets/bootstrap.esm-YeirZ9Et.js",
+  "_bootstrap.esm-DUPjSrA3.js": {
+    "file": "assets/bootstrap.esm-DUPjSrA3.js",
     "name": "bootstrap.esm"
   },
   "_fonts-C9MNnjVw.css": {
@@ -31,6 +31,14 @@
     "file": "assets/instrument-sans-600-normal-B9e8oLYv.woff",
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2": {
+    "file": "assets/fa-brands-400-Bs6tcqqs.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2"
+  },
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2": {
+    "file": "assets/fa-solid-900-IAB4Droh.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2"
+  },
   "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff": {
     "file": "assets/bootstrap-icons-BHUGvtHM.woff",
     "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff"
@@ -40,16 +48,20 @@
     "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2"
   },
   "resources/css/admin/custom_template.css": {
-    "file": "assets/custom_template-BlCjg3Ng.css",
+    "file": "assets/custom_template-BsWt_6r-.css",
     "name": "custom_template",
     "names": [
       "custom_template.css"
     ],
     "src": "resources/css/admin/custom_template.css",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "assets/fa-solid-900-IAB4Droh.woff2",
+      "assets/fa-brands-400-Bs6tcqqs.woff2"
+    ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-CHWPTv1e.css",
+    "file": "assets/app-CxG_ZZ9C.css",
     "name": "app",
     "names": [
       "app.css"
@@ -58,7 +70,7 @@
     "isEntry": true
   },
   "resources/css/site/custom_template.css": {
-    "file": "assets/custom_template-QtpLpfZv.css",
+    "file": "assets/custom_template-BaCiI1h-.css",
     "name": "custom_template",
     "names": [
       "custom_template.css"
@@ -71,12 +83,15 @@
     ]
   },
   "resources/js/admin/custom_template.js": {
-    "file": "assets/custom_template-C_uN55KD.js",
+    "file": "assets/custom_template-B0HUnzxP.js",
     "name": "custom_template",
     "src": "resources/js/admin/custom_template.js",
     "isEntry": true,
     "imports": [
-      "_bootstrap.esm-YeirZ9Et.js"
+      "_bootstrap.esm-DUPjSrA3.js"
+    ],
+    "css": [
+      "assets/custom_template-C68MPlDj.css"
     ]
   },
   "resources/js/app.js": {
@@ -86,12 +101,12 @@
     "isEntry": true
   },
   "resources/js/site/custom_template.js": {
-    "file": "assets/custom_template-m1pZdYR_.js",
+    "file": "assets/custom_template-J75kUuW6.js",
     "name": "custom_template",
     "src": "resources/js/site/custom_template.js",
     "isEntry": true,
     "imports": [
-      "_bootstrap.esm-YeirZ9Et.js"
+      "_bootstrap.esm-DUPjSrA3.js"
     ]
   }
 }

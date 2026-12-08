@@ -1,16 +1,16 @@
 @extends('site.base')
 
-@section('title', $service['title'])
+@section('title', $service->seo_title)
 
-@section('description', $service['description'])
+@section('description', $service->seo_description)
 
-@section('image', asset($service['image']))
+@section('image', $service->mediaUrl())
 
 @section('content')
-    <section class="page-hero" style="--page-image: url('{{ asset($service['image']) }}')" aria-labelledby="servico-titulo">
+    <section class="page-hero" style="--page-image: url('{{ $service->mediaUrl() }}')" aria-labelledby="servico-titulo">
         <div class="container-xl">
             <p class="hero-kicker reveal" data-reveal="down">ARVIFOR INDUSTRIAL</p>
-            <h1 class="reveal" id="servico-titulo" data-reveal="up">{{ $service['name'] }}</h1>
+            <h1 class="reveal" id="servico-titulo" data-reveal="up">{{ $service->name }}</h1>
         </div>
     </section>
 
@@ -18,15 +18,16 @@
         <div class="container-xl">
             <div class="row align-items-center g-4 g-lg-5">
                 <div class="col-lg-6 reveal" data-reveal="left">
-                    <img class="page-photo" src="{{ asset($service['image']) }}" alt="{{ $service['alt'] }}" width="{{ $service['width'] }}" height="{{ $service['height'] }}" decoding="async">
-                    <p class="page-note">Imagem de referência do processo.</p>
+                    <img class="page-photo" src="{{ $service->mediaUrl() }}" alt="{{ $service->image_alt }}" width="{{ $service->image_width }}" height="{{ $service->image_height }}" decoding="async">
+                    <p class="page-note">{{ $service->caption }}</p>
                 </div>
                 <div class="col-lg-6 reveal" data-reveal="right" data-reveal-delay="120">
-                    <p>{{ $service['text'] }}</p>
+                    <p>{{ $service->body }}</p>
                     <p>Este processo atende a terceirização industrial e a fabricação sob medida.</p>
                     <p class="page-links">
-                        <a href="{{ route('site.solution', 'terceirizacao-industrial') }}">Serviços industriais terceirizados</a>
-                        <a href="{{ route('site.solution', 'fabricacao-sob-medida') }}">Fabricação sob medida</a>
+                        @foreach ($solutionCards as $card)
+                            <a href="{{ route('site.about') }}">{{ $card['title'] }}</a>
+                        @endforeach
                     </p>
                     @include('site.partials.orcamento')
                     <p class="page-links">

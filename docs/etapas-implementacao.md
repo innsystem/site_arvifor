@@ -15,7 +15,7 @@ resources/views/site/pages/sobre.blade.php
 resources/views/site/pages/servicos.blade.php
 resources/views/site/pages/servico.blade.php
 resources/views/site/pages/solucao.blade.php
-resources/views/site/pages/processos.blade.php
+resources/views/site/pages/projetos.blade.php
 resources/views/site/pages/contato.blade.php
 
 resources/views/admin/base.blade.php
@@ -70,7 +70,7 @@ Na publicação, `npm run build` gera o manifest que o `@vite` usa. A frente nã
 | 3 | Sobre | `/sobre` |
 | 4 | Listagem e cinco serviços | `/servicos` e `/servicos/{slug}` |
 | 5 | Terceirização e fabricação sob medida | `/solucoes/...` |
-| 6 | Processos | `/processos` |
+| 6 | Projetos | `/projetos` |
 | 7 | Contato abrindo o WhatsApp | `/contato` |
 | 8 | SEO, ALT e revisão mobile | todas |
 
@@ -187,11 +187,11 @@ Terceirização lista os cinco processos com link. Fabricação lista desenho t�
 
 ---
 
-## Etapa 6 — Processos
+## Etapa 6 — Projetos
 
-**Objetivo.** `/processos` com as cinco fotos maiores.
+**Objetivo.** `/projetos` com as cinco fotos maiores.
 
-**Entra.** `site/pages/processos.blade.php`. Nome, a linha do que a foto mostra, link para o serviço, lightbox em `custom_template.js` e a nota de imagem de referência.
+**Entra.** `site/pages/projetos.blade.php`. Nome, a linha do que a foto mostra, link para o serviço, lightbox em `custom_template.js` e a nota de imagem de referência.
 
 **Não entra.** Nome de cliente, data, categoria de projeto.
 
@@ -199,7 +199,7 @@ Terceirização lista os cinco processos com link. Fabricação lista desenho t�
 
 - [ ] As cinco fotos abrem ampliadas.
 - [ ] Nenhuma legenda apresenta a foto como trabalho de um cliente.
-- [ ] O link da home chega nesta página.
+- [ ] Menu Projetos e o botão Ver projetos da home chegam nesta página.
 
 ---
 

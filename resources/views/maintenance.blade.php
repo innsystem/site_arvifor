@@ -350,10 +350,10 @@
     <main class="shell">
         <img
             class="logo"
-            src="{{ asset('images/logo-arvifor.png') }}"
+            src="{{ asset('images/arvifor_logo.png') }}"
             alt="ARVIFOR Industrial — Da matéria-prima à peça pronta"
             width="480"
-            height="140"
+            height="81"
         >
 
         <p class="eyebrow">Em breve</p>

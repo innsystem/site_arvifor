@@ -126,8 +126,8 @@ if (navigation) {
 }
 
 const homeLink = document.querySelector(".site-header a.nav-link[aria-current='page']");
-const sectionLinks = [...document.querySelectorAll(".site-header a.nav-link[href*='#']")].filter((link) => {
-    const id = link.hash.replace("#", "");
+const sectionLinks = [...document.querySelectorAll(".site-header a.nav-link[data-section]")].filter((link) => {
+    const id = link.dataset.section ?? "";
 
     return id !== "" && document.getElementById(id);
 });
@@ -136,7 +136,7 @@ if (sectionLinks.length > 0) {
     const markVisibleSection = () => {
         const line = window.innerHeight * 0.35;
         const current = sectionLinks.find((link) => {
-            const section = document.getElementById(link.hash.replace("#", ""));
+            const section = document.getElementById(link.dataset.section ?? "");
             const bounds = section.getBoundingClientRect();
 
             return bounds.top <= line && bounds.bottom > line;
@@ -349,6 +349,10 @@ document.querySelectorAll("[data-orcamento]").forEach((quoteForm) => {
             `Mensagem: ${value("mensagem")}`,
         ].join("\n");
 
-        window.open(`https://wa.me/5511910473456?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+        const whatsapp = (quoteForm.dataset.whatsapp || "").replace(/\D/g, "");
+
+        if (whatsapp !== "") {
+            window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+        }
     });
 });

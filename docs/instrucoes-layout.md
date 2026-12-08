@@ -167,10 +167,10 @@ Mensagem inicial do WhatsApp:
 | Pintura eletrostática | `/servicos/pintura-eletrostatica` | Texto e imagem do processo |
 | Terceirização | `/solucoes/terceirizacao-industrial` | Frente 1 |
 | Fabricação sob medida | `/solucoes/fabricacao-sob-medida` | Frente 2 |
-| Processos | `/processos` | As fotos de referência, identificadas como processos, não como clientes |
+| Projetos | `/projetos` | Fotos de referência dos processos; menu e home chamam Projetos |
 | Contato | `/contato` | Dados institucionais e formulário |
 
-A página de processos existe no lugar de um portfólio de trabalhos. Não há projeto real documentado. Não publicar galeria com título de cliente fictício. Quando houver fotos da fábrica, essa página passa a ser a galeria; o admin, na fase seguinte, poderá trocar as imagens.
+A página `/projetos` existe no lugar de um portfólio de trabalhos. Não há projeto real documentado. Não publicar galeria com título de cliente fictício. Quando houver fotos da fábrica, essa página continua como projetos; o admin troca as imagens pelos serviços.
 
 # 5. Componentes globais
 
@@ -333,7 +333,7 @@ Grade com as cinco imagens de `docs/empresa/11-midias.md`, cada uma com o nome d
 
 Não chamar esta grade de "projetos realizados" nem de "clientes".
 
-Link: Ver os processos → `/processos`
+Link: Ver projetos → `/projetos`
 
 ## 6.7. Chamada de orçamento
 

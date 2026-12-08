@@ -1,17 +1,17 @@
 @extends('site.base')
 
-@section('title', 'Serviços de transformação de metais — ARVIFOR')
+@section('title', $page->seo_title)
 
-@section('description', 'Corte a laser, solda a laser, corte e dobra, polimento e pintura eletrostática para a indústria.')
+@section('description', $page->seo_description)
 
-@section('image', asset('images/corte-a-laser.jpg'))
+@section('image', $page->mediaUrl($page->hero_image))
 
 @section('content')
-    <section class="page-hero" style="--page-image: url('{{ asset('images/corte-a-laser.jpg') }}')" aria-labelledby="servicos-pagina-titulo">
+    <section class="page-hero" style="--page-image: url('{{ $page->mediaUrl($page->hero_image) }}')" aria-labelledby="servicos-pagina-titulo">
         <div class="container-xl">
-            <p class="hero-kicker reveal" data-reveal="down">ARVIFOR INDUSTRIAL</p>
-            <h1 class="reveal" id="servicos-pagina-titulo" data-reveal="up">Nossos serviços</h1>
-            <p class="page-hero-lead reveal" data-reveal="fade">Processos modernos e equipe qualificada para atender às mais diversas demandas da indústria.</p>
+            <p class="hero-kicker reveal" data-reveal="down">{{ $page->hero_kicker }}</p>
+            <h1 class="reveal" id="servicos-pagina-titulo" data-reveal="up">{{ $page->hero_title }}</h1>
+            <p class="page-hero-lead reveal" data-reveal="fade">{{ $page->hero_lead }}</p>
         </div>
     </section>
 
@@ -20,11 +20,11 @@
             <div class="service-list">
                 @foreach ($services as $service)
                     <article class="service-list-card reveal" data-reveal="up">
-                        <a href="{{ route('site.service', $service['slug']) }}">
-                            <img src="{{ asset($service['image']) }}" alt="{{ $service['alt'] }}" width="{{ $service['width'] }}" height="{{ $service['height'] }}" decoding="async" @if (! $loop->first) loading="lazy" @endif>
+                        <a href="{{ route('site.service', $service->slug) }}">
+                            <img src="{{ $service->mediaUrl() }}" alt="{{ $service->image_alt }}" width="{{ $service->image_width }}" height="{{ $service->image_height }}" decoding="async" @if (! $loop->first) loading="lazy" @endif>
                             <span>
-                                <strong>{{ $service['name'] }}</strong>
-                                <em>{{ $service['summary'] }}</em>
+                                <strong>{{ $service->name }}</strong>
+                                <em>{{ $service->summary }}</em>
                             </span>
                         </a>
                     </article>
@@ -32,19 +32,16 @@
             </div>
 
             <div class="page-split">
-                <h2 class="reveal" data-reveal="up">Duas formas de contratar</h2>
-                <p class="reveal" data-reveal="fade">Trabalhamos com corte a laser, solda a laser, corte e dobra, polimento e pintura eletrostática, oferecendo soluções tanto para serviços terceirizados quanto para projetos completos de fabricação.</p>
+                <h2 class="reveal" data-reveal="up">{{ $page->fronts_title }}</h2>
+                <p class="reveal" data-reveal="fade">{{ $page->fronts_lead }}</p>
                 <div class="front-grid">
-                    <article class="front-card reveal" data-reveal="left">
-                        <h3>Serviços industriais terceirizados</h3>
-                        <p>Para empresas que precisam ampliar a capacidade produtiva, otimizar processos ou terceirizar etapas específicas da fabricação.</p>
-                        <a href="{{ route('site.solution', 'terceirizacao-industrial') }}">Conhecer a terceirização</a>
-                    </article>
-                    <article class="front-card reveal" data-reveal="right">
-                        <h3>Fabricação sob medida</h3>
-                        <p>Para empresas que possuem projetos, desenhos técnicos ou necessidades específicas e procuram um parceiro para fabricar peças, componentes e conjuntos metálicos personalizados.</p>
-                        <a href="{{ route('site.solution', 'fabricacao-sob-medida') }}">Conhecer a fabricação</a>
-                    </article>
+                    @foreach ($solutionCards as $index => $card)
+                        <article class="front-card reveal" data-reveal="{{ $index === 0 ? 'left' : 'right' }}">
+                            <h3>{{ $card['title'] }}</h3>
+                            <p>{{ $card['text'] }}</p>
+                            <a href="{{ url($card['link_url']) }}">{{ $card['link_label'] }}</a>
+                        </article>
+                    @endforeach
                 </div>
             </div>
         </div>

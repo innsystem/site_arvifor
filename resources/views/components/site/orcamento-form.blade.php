@@ -1,4 +1,4 @@
-<form {{ $attributes->merge(['class' => 'contact-form']) }} action="{{ route('site.quote') }}" method="post" data-orcamento novalidate>
+<form {{ $attributes->merge(['class' => 'contact-form']) }} action="{{ route('site.quote') }}" method="post" data-orcamento data-whatsapp="{{ $settings->whatsapp }}" novalidate>
     @csrf
     <p class="form-alert" data-orcamento-erro hidden></p>
     <p class="form-success" data-orcamento-ok hidden></p>

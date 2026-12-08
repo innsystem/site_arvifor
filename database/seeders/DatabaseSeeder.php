@@ -15,11 +15,24 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            SiteSettingSeeder::class,
+            HomePageSeeder::class,
+            AboutPageSeeder::class,
+            ServicesPageSeeder::class,
+            ServiceSeeder::class,
+            ProjectPageSeeder::class,
+            ContactPageSeeder::class,
         ]);
+
+        $developer = User::query()->find(User::PROTECTED_ID) ?? new User;
+
+        $developer->id = User::PROTECTED_ID;
+        $developer->forceFill([
+            'name' => 'developer',
+            'email' => 'contato@innsystem.com.br',
+            'password' => '123456',
+            'email_verified_at' => now(),
+        ])->save();
     }
 }

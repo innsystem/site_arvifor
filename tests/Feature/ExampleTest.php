@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_the_home_renders_the_site_shell(): void
     {
         $response = $this->get('/');
@@ -44,7 +47,8 @@ class ExampleTest extends TestCase
         $response->assertSee('Compromisso com o cliente', false);
         $response->assertSee('id="projetos"', false);
         $response->assertSee('Qualidade em cada detalhe', false);
-        $response->assertSee('Ver galeria', false);
+        $response->assertSee('Nossos Projetos', false);
+        $response->assertSee('Ver projetos', false);
         $response->assertDontSee('projetos realizados', false);
         $response->assertSee('Vamos transformar seu projeto em realidade?', false);
         $response->assertSee('Entre em contato e solicite um orçamento sem compromisso.', false);

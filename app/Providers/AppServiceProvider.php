@@ -2,8 +2,15 @@
 
 namespace App\Providers;
 
+use App\Models\AboutPage;
+use App\Models\ContactPage;
+use App\Models\HomePage;
+use App\Models\Service;
+use App\Models\SiteSetting;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\View as ViewContract;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,14 +27,50 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Vite::useStyleTagAttributes(fn (string $src, string $url, ?array $chunk): array => $this->versionedStylesheet($url, $chunk));
+        Vite::useStyleTagAttributes(fn (?string $src, string $url, ?array $chunk): array => $this->versionedViteAsset($url, $chunk, 'href'));
 
-        Vite::usePreloadTagAttributes(function (string $src, string $url, array $chunk): array {
-            if (! str_ends_with((string) ($chunk['file'] ?? ''), '.css')) {
-                return [];
+        Vite::useScriptTagAttributes(fn (?string $src, string $url, ?array $chunk): array => $this->versionedViteAsset($url, $chunk, 'src'));
+
+        Vite::usePreloadTagAttributes(function (?string $src, string $url, ?array $chunk): array {
+            $file = (string) ($chunk['file'] ?? '');
+
+            if (str_ends_with($file, '.css')) {
+                return $this->versionedViteAsset($url, $chunk, 'href');
             }
 
-            return $this->versionedStylesheet($url, $chunk);
+            if (str_ends_with($file, '.js')) {
+                return $this->versionedViteAsset($url, $chunk, 'href');
+            }
+
+            return [];
+        });
+
+        View::composer(['site.*', 'components.site.*', 'errors::*'], function (ViewContract $view): void {
+            $view->with('settings', SiteSetting::current());
+
+            if (! $view->offsetExists('homePage')) {
+                $view->with('homePage', HomePage::current());
+            }
+
+            if (! $view->offsetExists('about')) {
+                $view->with('about', AboutPage::current());
+            }
+
+            if (! $view->offsetExists('services')) {
+                $view->with('services', Service::publishedList());
+            }
+
+            if (! $view->offsetExists('solutionCards')) {
+                $view->with('solutionCards', AboutPage::current()->frontCardList());
+            }
+
+            if (! $view->offsetExists('homeProjectServices')) {
+                $view->with('homeProjectServices', Service::homeProjects());
+            }
+
+            if (! $view->offsetExists('contactPage')) {
+                $view->with('contactPage', ContactPage::current());
+            }
         });
     }
 
@@ -35,7 +78,7 @@ class AppServiceProvider extends ServiceProvider
      * @param  array<string, mixed>|null  $chunk
      * @return array<string, string>
      */
-    private function versionedStylesheet(string $url, ?array $chunk): array
+    private function versionedViteAsset(string $url, ?array $chunk, string $attribute): array
     {
         if (is_file(public_path('hot')) || ! is_array($chunk) || ! isset($chunk['file'])) {
             return [];
@@ -49,6 +92,6 @@ class AppServiceProvider extends ServiceProvider
 
         $separator = str_contains($url, '?') ? '&' : '?';
 
-        return ['href' => $url.$separator.'v='.filemtime($path)];
+        return [$attribute => $url.$separator.'v='.filemtime($path)];
     }
 }

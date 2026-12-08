@@ -5,13 +5,13 @@
 @section('description', 'Soluções industriais em corte a laser, solda, corte e dobra, polimento e pintura eletrostática.')
 
 @section('content')
-    <section class="hero" style="--hero-image: url('{{ asset('images/slider_1.png') }}')" aria-labelledby="hero-titulo">
+    <section class="hero" style="--hero-image: url('{{ $homePage->mediaUrl() }}')" aria-labelledby="hero-titulo">
         <div class="container-xl">
             <div class="hero-copy">
-                <p class="hero-kicker reveal" data-reveal="down">ARVIFOR INDUSTRIAL</p>
-                <h1 class="reveal" id="hero-titulo" data-reveal="up">Fabricação de peças metálicas, do corte ao acabamento</h1>
-                <a class="btn btn-arvifor reveal" data-reveal="up" href="#servicos">
-                    Conheça nossos serviços
+                <p class="hero-kicker reveal" data-reveal="down">{{ $homePage->hero_kicker }}</p>
+                <h1 class="reveal" id="hero-titulo" data-reveal="up">{{ $homePage->hero_title }}</h1>
+                <a class="btn btn-arvifor reveal" data-reveal="up" href="{{ $homePage->hero_button_url }}">
+                    {{ $homePage->hero_button_label }}
                     <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
             </div>
@@ -32,69 +32,40 @@
                 </div>
                 <div class="col-xl-9">
                     <div class="service-grid">
-                        <a class="service-card reveal" data-reveal="up" href="{{ url('/servicos/corte-a-laser') }}">
-                            <img src="{{ asset('images/corte-a-laser.jpg') }}" alt="Cabeçote de corte a laser sobre chapa metálica" width="1290" height="860" decoding="async" loading="lazy">
-                            <span class="service-card-body">
-                                <i class="bi bi-crosshair" aria-hidden="true"></i>
-                                <strong>Corte a Laser</strong>
-                            </span>
-                        </a>
-                        <a class="service-card reveal" data-reveal="up" href="{{ url('/servicos/solda-a-laser') }}">
-                            <img src="{{ asset('images/solda-a-laser.jpg') }}" alt="Solda a laser unindo chapas de inox" width="1528" height="860" decoding="async" loading="lazy">
-                            <span class="service-card-body">
-                                <i class="bi bi-lightning-charge" aria-hidden="true"></i>
-                                <strong>Solda a Laser</strong>
-                            </span>
-                        </a>
-                        <a class="service-card reveal" data-reveal="up" href="{{ url('/servicos/corte-e-dobra') }}">
-                            <img src="{{ asset('images/corte-e-dobra.jpg') }}" alt="Dobradeira conformando uma chapa metálica" width="1024" height="1024" decoding="async" loading="lazy">
-                            <span class="service-card-body">
-                                <i class="bi bi-arrow-90deg-down" aria-hidden="true"></i>
-                                <strong>Corte e Dobra</strong>
-                            </span>
-                        </a>
-                        <a class="service-card reveal" data-reveal="up" href="{{ url('/servicos/polimento') }}">
-                            <img src="{{ asset('images/polimento.jpg') }}" alt="Polimento de chapa de inox" width="600" height="600" decoding="async" loading="lazy">
-                            <span class="service-card-body">
-                                <i class="bi bi-stars" aria-hidden="true"></i>
-                                <strong>Polimento</strong>
-                            </span>
-                        </a>
-                        <a class="service-card reveal" data-reveal="up" href="{{ url('/servicos/pintura-eletrostatica') }}">
-                            <img src="{{ asset('images/pintura-eletrostatica.jpg') }}" alt="Pintura eletrostática em peças metálicas" width="1000" height="667" decoding="async" loading="lazy">
-                            <span class="service-card-body">
-                                <i class="bi bi-brush" aria-hidden="true"></i>
-                                <strong>Pintura Eletrostática</strong>
-                            </span>
-                        </a>
+                        @foreach ($services as $service)
+                            <a class="service-card reveal" data-reveal="up" href="{{ route('site.service', $service->slug) }}">
+                                <img src="{{ $service->mediaUrl() }}" alt="{{ $service->image_alt }}" width="{{ $service->image_width }}" height="{{ $service->image_height }}" decoding="async" loading="lazy">
+                                <span class="service-card-body">
+                                    <i class="bi {{ $service->icon }}" aria-hidden="true"></i>
+                                    <strong>{{ $service->name }}</strong>
+                                </span>
+                            </a>
+                        @endforeach
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="about-home" aria-labelledby="sobre-titulo">
+    <section class="about-home" id="sobre" aria-labelledby="sobre-titulo">
         <div class="about-home-layout">
             <div class="about-visual reveal" data-reveal="left">
                 <div class="about-photo">
-                    <img src="{{ asset('images/corte-e-dobra.jpg') }}" alt="Chapa metálica sendo dobrada em prensa industrial" width="1024" height="1024" decoding="async" loading="lazy">
+                    <img src="{{ $about->mediaUrl($about->fronts_image) }}" alt="{{ $about->fronts_image_alt }}" width="1024" height="1024" decoding="async" loading="lazy">
                 </div>
                 <span class="about-stripe" aria-hidden="true"></span>
             </div>
             <div class="about-copy reveal" data-reveal="right" data-reveal-delay="120">
-                <p class="section-kicker">Sobre a ARVIFOR</p>
-                <h2 id="sobre-titulo">Duas formas de contratar</h2>
+                <p class="section-kicker">{{ $about->fronts_kicker }}</p>
+                <h2 id="sobre-titulo">{{ $about->fronts_title }}</h2>
                 <div class="front-grid">
-                    <article class="front-card">
-                        <h3>Serviços industriais terceirizados</h3>
-                        <p>Para empresas que precisam ampliar a capacidade produtiva, otimizar processos ou terceirizar etapas específicas da fabricação.</p>
-                        <a href="{{ route('site.solution', 'terceirizacao-industrial') }}">Conhecer a terceirização</a>
-                    </article>
-                    <article class="front-card">
-                        <h3>Fabricação sob medida</h3>
-                        <p>Para empresas que possuem projetos, desenhos técnicos ou necessidades específicas e procuram um parceiro para fabricar peças, componentes e conjuntos metálicos personalizados.</p>
-                        <a href="{{ route('site.solution', 'fabricacao-sob-medida') }}">Conhecer a fabricação</a>
-                    </article>
+                    @foreach ($solutionCards as $card)
+                        <article class="front-card">
+                            <h3>{{ $card['title'] }}</h3>
+                            <p>{{ $card['text'] }}</p>
+                            <a href="{{ url($card['link_url']) }}">{{ $card['link_label'] }}</a>
+                        </article>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -145,30 +116,20 @@
     <section class="works-home" id="projetos" aria-labelledby="projetos-titulo">
         <div class="works-home-layout">
             <div class="works-home-copy reveal" data-reveal="left">
-                <p class="section-kicker">Nossos Trabalhos</p>
+                <p class="section-kicker">Nossos Projetos</p>
                 <h2 id="projetos-titulo">Qualidade em cada detalhe</h2>
                 <p class="works-home-lead">Conheça alguns dos nossos projetos e aplicações industriais.</p>
-                <a class="btn btn-outline-arvifor" href="{{ url('/processos') }}">
-                    Ver galeria
+                <a class="btn btn-outline-arvifor" href="{{ route('site.projects') }}">
+                    Ver projetos
                     <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
             </div>
             <div class="works-grid">
-                <a class="works-card" href="{{ url('/servicos/corte-a-laser') }}">
-                    <img src="{{ asset('images/corte-a-laser.jpg') }}" alt="Referência de corte a laser em chapa metálica" width="1290" height="860" decoding="async" loading="lazy">
-                </a>
-                <a class="works-card" href="{{ url('/servicos/solda-a-laser') }}">
-                    <img src="{{ asset('images/solda-a-laser.jpg') }}" alt="Referência de solda a laser em chapas de inox" width="1528" height="860" decoding="async" loading="lazy">
-                </a>
-                <a class="works-card" href="{{ url('/servicos/corte-e-dobra') }}">
-                    <img src="{{ asset('images/corte-e-dobra.jpg') }}" alt="Referência de dobra de chapa em prensa" width="1024" height="1024" decoding="async" loading="lazy">
-                </a>
-                <a class="works-card" href="{{ url('/servicos/polimento') }}">
-                    <img src="{{ asset('images/polimento.jpg') }}" alt="Referência de polimento de chapa de inox" width="600" height="600" decoding="async" loading="lazy">
-                </a>
-                <a class="works-card" href="{{ url('/servicos/pintura-eletrostatica') }}">
-                    <img src="{{ asset('images/pintura-eletrostatica.jpg') }}" alt="Referência de pintura eletrostática em peças metálicas" width="1000" height="667" decoding="async" loading="lazy">
-                </a>
+                @foreach ($homeProjectServices as $service)
+                    <a class="works-card" href="{{ route('site.service', $service) }}">
+                        <img src="{{ $service->mediaUrl() }}" alt="{{ $service->image_alt }}" width="{{ $service->image_width }}" height="{{ $service->image_height }}" decoding="async" loading="lazy">
+                    </a>
+                @endforeach
             </div>
         </div>
     </section>
@@ -180,7 +141,7 @@
                     <h2 id="cta-titulo">Vamos transformar seu projeto em realidade?</h2>
                     <p>Entre em contato e solicite um orçamento sem compromisso.</p>
                 </div>
-                <a class="btn btn-arvifor" href="https://wa.me/5511910473456?text={{ urlencode('Olá! Vim pelo site da ARVIFOR e gostaria de solicitar um orçamento.') }}" target="_blank" rel="noopener noreferrer">
+                <a class="btn btn-arvifor" href="{{ $settings->whatsappUrl() }}" target="_blank" rel="noopener noreferrer">
                     Falar pelo WhatsApp
                     <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
@@ -188,13 +149,13 @@
         </div>
     </section>
 
-    <section class="home-quote" aria-labelledby="orcamento-home-titulo">
+    <section class="home-quote" id="contato" aria-labelledby="orcamento-home-titulo">
         <div class="container-xl">
             <div class="home-quote-layout">
                 <div class="reveal" data-reveal="left">
-                    <p class="section-kicker">Orçamento</p>
-                    <h2 id="orcamento-home-titulo">Conte o que o projeto precisa</h2>
-                    <p>Descreva a peça, o material e as etapas. Envie por e-mail ou fale conosco pelo WhatsApp.</p>
+                    <p class="section-kicker">{{ $contactPage->home_kicker }}</p>
+                    <h2 id="orcamento-home-titulo">{{ $contactPage->home_title }}</h2>
+                    <p>{{ $contactPage->home_lead }}</p>
                 </div>
                 <x-site.orcamento-form id-prefix="orcamento-home" class="reveal" data-reveal="up" />
             </div>
